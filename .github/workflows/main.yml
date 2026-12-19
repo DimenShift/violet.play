@@ -37,7 +37,11 @@ jobs:
           java-version: 17
 
       - name: Install NDK and build tools
-        run: sdkmanager "ndk;23.1.7779620" "build-tools;34.0.0" "platforms;android-34" "cmake;3.22.1"
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME" /usr/local/lib/android/sdk -path '*cmdline-tools/*/bin/sdkmanager' 2>/dev/null | head -1)"
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "ndk;23.1.7779620" "build-tools;34.0.0" "platforms;android-34" "cmake;3.22.1"
 
       - name: Rust toolchain for the native streaming library
         run: |
